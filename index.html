@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>RateRadar | BNPL Protection</title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <!-- GSAP -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="background-overlay"></div>
+
+<nav>
+
+    <div class="logo">
+
+        Rate<span>Radar</span>
+
+    </div>
+
+    <ul>
+
+        <li><a href="#home">Home</a></li>
+        <li><a href="#scanner">Scanner</a></li>
+        <li><a href="#analytics">Analytics</a></li>
+        <li><a href="#complaint">Complaint</a></li>
+
+    </ul>
+
+</nav>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="tag">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            RBI Compliant BNPL Protection
+
+        </div>
+
+        <h1>
+
+            Hidden EMI Charges
+            <span>Exposed Instantly</span>
+
+        </h1>
+
+        <p>
+
+            Detect fake 0% EMI claims,
+            hidden processing fees,
+            insurance add-ons,
+            and real interest rates instantly.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <button class="btn primary"
+                    id="scanNow">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                Scan Offer
+
+            </button>
+
+            <button class="btn secondary">
+
+                <i class="fa-brands fa-chrome"></i>
+
+                Chrome Extension
+
+            </button>
+
+        </div>
+
+        <!-- HERO STATS -->
+
+        <div class="hero-stats">
+
+            <div class="stat-box">
+
+                <h2>100M+</h2>
+                <p>BNPL Users</p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <h2>78%</h2>
+                <p>Hidden EIR</p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <h2>8 Apps</h2>
+                <p>Flagged by RBI</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="scanner">
+
+    <h2 class="section-title">
+
+        Advanced AI <span>Scanner</span>
+
+    </h2>
+
+    <!-- SCAN TABS -->
+
+    <div class="scan-tabs">
+
+        <button class="scan-tab active-tab"
+                data-target="textScan">
+
+            <i class="fa-solid fa-paste"></i>
+
+            Paste Text
+
+        </button>
+
+        <button class="scan-tab"
+                data-target="imageScan">
+
+            <i class="fa-solid fa-image"></i>
+
+            Screenshot
+
+        </button>
+
+        <button class="scan-tab"
+                data-target="urlScan">
+
+            <i class="fa-solid fa-link"></i>
+
+            URL Scan
+
+        </button>
+
+    </div>
+
+    <!-- SCANNER BOX -->
+
+    <div class="scanner-box">
+
+        <!-- TEXT -->
+
+        <div class="scan-content active-content"
+             id="textScan">
+
+            <textarea id="loanText"
+                      placeholder="Paste BNPL offer here..."></textarea>
+
+        </div>
+
+        <!-- IMAGE -->
+
+        <div class="scan-content"
+             id="imageScan">
+
+            <label class="upload-box">
+
+                <input type="file"
+                       id="imageUpload"
+                       hidden>
+
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                <h3>Upload Screenshot</h3>
+
+                <p>PNG, JPG, WEBP</p>
+
+            </label>
+
+        </div>
+
+        <!-- URL -->
+
+        <div class="scan-content"
+             id="urlScan">
+
+            <input type="text"
+                   id="urlInput"
+                   placeholder="Paste BNPL URL here...">
+
+        </div>
+
+        <!-- BUTTON -->
+
+        <button id="analyzeBtn">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            Analyze Offer
+
+        </button>
+
+        <!-- LOADER -->
+
+        <div class="loader">
+
+            <div class="loader-bar"></div>
+
+        </div>
+
+    </div>
+
+    <!-- RESULT -->
+
+    <div class="result-box">
+
+        <div class="top-result">
+
+            <div>
+
+                <p>Risk Level</p>
+
+                <h2 id="riskLevel">
+
+                    PREDATORY
+
+                </h2>
+
+            </div>
+
+            <div class="score-circle"
+                 id="scoreCircle">
+
+                78%
+
+            </div>
+
+        </div>
+
+        <!-- GRID -->
+
+        <div class="result-grid">
+
+            <div class="card">
+
+                <span>Hidden Fees</span>
+
+                <h3 id="fees">₹2,499</h3>
+
+            </div>
+
+            <div class="card">
+
+                <span>Processing Fee</span>
+
+                <h3 id="processing">₹899</h3>
+
+            </div>
+
+            <div class="card">
+
+                <span>Insurance</span>
+
+                <h3 id="insurance">₹599</h3>
+
+            </div>
+
+            <div class="card">
+
+                <span>Real EIR</span>
+
+                <h3 id="eir">78%</h3>
+
+            </div>
+
+        </div>
+
+        <!-- EXPLANATION -->
+
+        <div class="explanation">
+
+            <h4>AI Explanation</h4>
+
+            <p id="explanationText">
+
+                This BNPL offer hides charges behind
+                a fake 0% EMI claim.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="analytics">
+
+    <h2 class="section-title">
+
+        BNPL <span>Analytics</span>
+
+    </h2>
+
+    <div class="analytics-grid">
+
+        <div class="analytics-card">
+
+            <i class="fa-solid fa-users"></i>
+
+            <h2>100M+</h2>
+
+            <p>BNPL Users</p>
+
+        </div>
+
+        <div class="analytics-card">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            <h2>45-120%</h2>
+
+            <p>Hidden EIR</p>
+
+        </div>
+
+        <div class="analytics-card">
+
+            <i class="fa-solid fa-user-clock"></i>
+
+            <h2>34%</h2>
+
+            <p>Users Under 25</p>
+
+        </div>
+
+        <div class="analytics-card">
+
+            <i class="fa-solid fa-ban"></i>
+
+            <h2>8 Apps</h2>
+
+            <p>Flagged by RBI</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="complaint">
+
+    <h2 class="section-title">
+
+        RBI <span>Complaint Portal</span>
+
+    </h2>
+
+    <div class="complaint-system">
+
+        <!-- LEFT -->
+
+        <div class="complaint-left">
+
+            <div class="complaint-tag">
+
+                <i class="fa-solid fa-shield"></i>
+
+                Secure Complaint Filing
+
+            </div>
+
+            <h2>
+
+                Report Predatory
+                BNPL Practices
+
+            </h2>
+
+            <p>
+
+                Report fake EMI claims,
+                hidden charges,
+                recovery harassment,
+                and misleading lending practices.
+
+            </p>
+
+            <!-- ISSUE LIST -->
+
+            <div class="issue-list">
+
+                <div class="issue-item">
+
+                    <i class="fa-solid fa-circle-xmark"></i>
+
+                    Fake 0% EMI
+
+                </div>
+
+                <div class="issue-item">
+
+                    <i class="fa-solid fa-circle-xmark"></i>
+
+                    Hidden Charges
+
+                </div>
+
+                <div class="issue-item">
+
+                    <i class="fa-solid fa-circle-xmark"></i>
+
+                    Insurance Add-ons
+
+                </div>
+
+                <div class="issue-item">
+
+                    <i class="fa-solid fa-circle-xmark"></i>
+
+                    Recovery Harassment
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="complaint-right">
+
+            <input type="text"
+                   id="userName"
+                   placeholder="Full Name">
+
+            <input type="text"
+                   id="appName"
+                   placeholder="BNPL App Name">
+
+            <select id="issueType">
+
+                <option>Fake 0% EMI</option>
+                <option>Hidden Processing Fee</option>
+                <option>Insurance Add-on</option>
+                <option>Recovery Harassment</option>
+
+            </select>
+
+            <textarea id="complaintText"
+                      placeholder="Describe your issue..."></textarea>
+
+            <label class="upload-box small-upload">
+
+                <input type="file" id="evidenceUpload" hidden>
+
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                <span id="evidenceUploadText">Upload Evidence</span>
+
+            </label>
+
+            <button id="submitComplaint">
+
+                Submit Complaint
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="support-wrapper">
+
+    <!-- BUTTON -->
+
+    <div class="support-btn"
+         id="supportBtn">
+
+        <i class="fa-solid fa-headset"></i>
+
+    </div>
+
+    <!-- PANEL -->
+
+    <div class="support-panel"
+         id="supportPanel">
+
+        <!-- HEADER -->
+
+        <div class="support-header">
+
+            <div>
+
+                <h3>LoanLens Support</h3>
+
+                <p>24/7 AI Assistance</p>
+
+            </div>
+
+            <button id="closeSupport">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <!-- OPTIONS -->
+
+        <div class="support-options">
+
+            <button class="quick-option">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                Report Scam
+
+            </button>
+
+            <button class="quick-option">
+
+                <i class="fa-solid fa-credit-card"></i>
+
+                EMI Issue
+
+            </button>
+
+            <button class="quick-option">
+
+                <i class="fa-solid fa-scale-balanced"></i>
+
+                RBI Rules
+
+            </button>
+
+        </div>
+
+        <!-- CHAT -->
+
+        <div class="chat-box"
+             id="chatBox">
+
+            <div class="bot-message">
+
+                Hello 👋<br>
+                How can we help you today?
+
+            </div>
+
+        </div>
+
+        <!-- INPUT -->
+
+        <div class="chat-input">
+
+            <input type="text"
+                   id="chatInput"
+                   placeholder="Type your message...">
+
+            <button id="sendMessage">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <h2>
+
+        Rate<span>Radar</span>
+
+    </h2>
+
+    <p>
+
+        AI Powered BNPL Transparency Platform
+
+    </p>
+
+</footer>
+
+<!-- JS -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
